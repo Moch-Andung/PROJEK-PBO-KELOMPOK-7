@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>StudyTrack – Pengelola Tugas Mahasiswa</title>
+<meta name="claude:search" content="StudyTrack adalah aplikasi web pengelola tugas dan deadline kuliah. Pengguna menambah, mengubah, menghapus, mencari, memfilter, dan mengurutkan tugas berdasarkan prioritas otomatis, serta melihat statistik dan ekspor CSV. Tampilan bersih dengan penanda warna deadline. Mirip to-do list atau task manager mahasiswa, proyek UAS PBO.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Study<span>Track</span></h1><div class="sub">Pengelola tugas &amp; deadline mahasiswa · Kelompok 7 · PBO</div></div>
+  <button class="btn g" id="tema">🌓 Tema</button>
+</header>
+<div class="tabs"><button class="on" data-t="app">Tugas</button><button data-t="oop">Struktur OOP</button></div>
+
+<section id="app">
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <input id="q" placeholder="🔍 Cari judul / mata kuliah…">
+    <select id="fm"><option value="">Semua matkul</option></select>
+    <select id="fs"><option value="">Semua status</option><option>Belum</option><option>Sedang</option><option>Selesai</option></select>
+    <select id="fj"><option value="">Semua jenis</option><option>Kuliah</option><option>Praktikum</option><option>Project</option></select>
+    <button class="btn" id="tambah">+ Tambah tugas</button>
+    <button class="btn g" id="csv">⬇ Ekspor CSV</button>
+  </div>
+  <div class="card scroll"><table>
+    <thead><tr><th>Prioritas</th><th>Tugas</th><th>Jenis</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+    <tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="oop" hidden>
+  <div class="card">
+    <p>Aplikasi ini diimplementasikan sesuai class diagram. Setiap kelas ada di file terpisah pada folder <code>js/</code>.</p>
+    <div class="scroll"><table><thead><tr><th>Konsep</th><th>Penerapan di kode</th></tr></thead><tbody>
+    <tr><td><b>Encapsulation</b></td><td>Atribut <code>Tugas</code> memakai field private <code>#judul</code>, <code>#deadline</code>, <code>#status</code>; diakses lewat getter/setter yang memvalidasi. <code>ManajerTugas</code> menyimpan <code>#daftarTugas</code> secara private.</td></tr>
+    <tr><td><b>Inheritance</b></td><td><code>TugasKuliah</code>, <code>TugasPraktikum</code>, <code>TugasProject</code> mewarisi <code>Tugas</code>.</td></tr>
+    <tr><td><b>Polymorphism</b></td><td>Method overriding: <code>hitungPrioritas()</code> dan <code>info()</code> dioverride tiap subclass dengan bobot berbeda. Overloading (gaya JS): <code>filter(matkul, status, jenis)</code> menerima parameter opsional.</td></tr>
+    <tr><td><b>Relasi</b></td><td><code>AplikasiStudyTrack</code> → <code>ManajerTugas</code> (asosiasi); <code>ManajerTugas</code> ◆ <code>PenyimpananJSON</code> (komposisi); <code>ManajerTugas</code> ◇ <code>Tugas</code> 1..* (agregasi).</td></tr>
+    <tr><td><b>Struktur data</b></td><td>Array untuk daftar tugas; sorting berdasarkan skor prioritas.</td></tr>
+    <tr><td><b>Rumus prioritas</b></td><td>Bobot jenis (Project 30, Praktikum 20, Kuliah 10) + bobot urgensi (lewat/hari ini 50, ≤2 hari 40, ≤7 hari 25, lainnya 10). Tugas selesai = 0.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+</div>
+
+<dialog id="dlg"><h3 id="jd" style="margin:0 0 4px"></h3>
+  <label>Judul</label><input id="fJudul" maxlength="80">
+  <label>Mata kuliah</label><input id="fMk" maxlength="60" list="mkl"><datalist id="mkl"></datalist>
+  <label>Jenis</label><select id="fJenis"><option>Kuliah</option><option>Praktikum</option><option>Project</option></select>
+  <label>Deadline</label><input type="date" id="fDl">
+  <label>Status</label><select id="fSt"><option>Belum</option><option>Sedang</option><option>Selesai</option></select>
+  <div class="err" id="err"></div>
+  <div class="row"><button class="btn g" id="batal">Batal</button><button class="btn" id="simpan">Simpan</button></div>
+</dialog>
+<dialog id="dcsv"><h3 style="margin:0 0 8px">Ekspor CSV</h3><textarea id="csvt" readonly></textarea>
+  <div class="row"><button class="btn g" id="tutup">Tutup</button><button class="btn g" id="unduh">⬇ Unduh .csv</button><button class="btn" id="salin">Salin</button></div></dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
